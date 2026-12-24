@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { config } from '../config';
+
+interface Props {
+  showVersion?: boolean;
+}
+
+const { showVersion = false } = Astro.props;
+---
+
+<footer class="w-full py-section-gap bg-background-dark border-t border-outline/20">
+  <div
+    class="max-w-[448px] mx-auto flex flex-col items-center gap-element-gap px-container-padding text-center"
+  >
+    <ul class="flex justify-center gap-4 list-none m-0 p-0">
+      <li>
+        <a
+          href="https://www.linkedin.com/in/alequilesl"
+          class="social-icon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <Icon name="simple-icons:linkedin" />
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://github.com/alequilesl"
+          class="social-icon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <Icon name="simple-icons:github" />
+        </a>
+      </li>
+      <li>
+        <a
+          href="mailto:quiles.lopez.alejandro@gmail.com"
+          class="social-icon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Correo electrónico"
+        >
+          <Icon name="material-symbols:mail" />
+        </a>
+      </li>
+    </ul>
+
+    <ul class="flex justify-center gap-4 text-caption text-on-surface-variant list-none m-0 p-0">
+      <li>&copy; qPDF. All rights reserved.</li>
+      {showVersion && <li id="app-version" class="text-primary">v{config.appVersion}</li>}
+    </ul>
+  </div>
+</footer>

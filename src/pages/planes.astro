@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import PlanCard from '../components/PlanCard.astro';
+import { config } from '../config';
+import { rates } from '../data/rates';
+---
+
+<BaseLayout title="qPDF | Planes">
+  <Header />
+
+  <main class="max-w-[448px] mx-auto pt-16 min-h-screen flex flex-col">
+    <!-- Título de la sección -->
+    <section class="px-container-padding pt-12 pb-4 flex flex-col items-center text-center">
+      <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+        <Icon name="material-symbols:card-membership-outline" class="text-primary text-3xl" />
+      </div>
+      <h1 class="font-display-xl text-display-xl text-white mb-3">Planes de Suscripción</h1>
+      <p class="text-on-surface-variant mb-2 px-4">
+        Elige el plan que mejor se adapte a tus necesidades de firma digital.
+      </p>
+    </section>
+
+    <!-- Contenedor de planes (renderizado en build desde rates_v2.json) -->
+    <section
+      id="planes-container"
+      class="px-container-padding py-section-gap flex flex-col gap-element-gap"
+    >
+      {rates.map((plan) => <PlanCard plan={plan} />)}
+    </section>
+
+    <!-- Botón Volver al Inicio -->
+    <section class="px-container-padding pb-section-gap">
+      <a
+        href={config.siteUrl}
+        id="volver-inicio-btn"
+        class="w-full py-4 bg-transparent border-2 border-primary/20 text-primary font-label-bold text-label-bold rounded-xl hover:bg-primary/5 transition-colors text-center block"
+      >
+        Volver al Inicio
+      </a>
+    </section>
+
+    <Footer />
+  </main>
+
+  <script>
+    import { addPressFeedback } from '../scripts/press';
+
+    // Micro-interacciones de botones
+    addPressFeedback(document.querySelectorAll('button'));
+  </script>
+</BaseLayout>

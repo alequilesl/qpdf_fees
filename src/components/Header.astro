@@ -1,0 +1,39 @@
+---
+import { config } from '../config';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  showDownload?: boolean;
+}
+
+const { showDownload = false } = Astro.props;
+---
+
+<header
+  class="fixed top-0 w-full z-50 bg-background-dark/80 backdrop-blur-md border-b border-outline/20 shadow-none"
+>
+  <div class="max-w-[448px] mx-auto flex items-center justify-between px-container-padding h-16">
+    <div class="flex items-center gap-2">
+      <img class="max-w-[24px]" src={withBase('images/qpdf_icon.png')} alt="qPDF Logo" />
+      <span
+        class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed"
+        >qPDF</span
+      >
+    </div>
+    {
+      showDownload ? (
+        <a
+          href={config.downloadUrl}
+          id="header-download-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-label-bold font-label-bold bg-primary text-on-primary px-4 py-2 rounded-lg active:scale-95 duration-200 transition-colors hover:bg-secondary inline-block"
+        >
+          Descargar
+        </a>
+      ) : (
+        <div class="w-8" />
+      )
+    }
+  </div>
+</header>

@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import type { Rate } from '../data/rates';
+
+interface Props {
+  plan: Rate;
+}
+
+const { plan } = Astro.props;
+---
+
+<div class="glass-card plan-card p-6 rounded-xl">
+  <div class="flex items-center gap-3 mb-4">
+    <div class="bg-primary/10 p-2 rounded-lg">
+      <Icon name="material-symbols:calendar-month-outline" class="text-primary" />
+    </div>
+    <div>
+      <h3 class="font-label-bold text-label-bold text-white">{plan.name}</h3>
+      <p class="text-caption text-on-surface-variant">{plan.days} días de vigencia</p>
+    </div>
+  </div>
+  <p class="text-on-surface-variant mb-4 text-sm leading-relaxed">{plan.description}</p>
+  <div class="price-tag rounded-lg p-4 mb-4 flex items-baseline gap-1">
+    <span class="text-3xl font-bold text-white">{plan.price}</span>
+    <span class="text-lg font-label-bold text-primary">{plan.currency}</span>
+  </div>
+  <button
+    type="button"
+    class="w-full py-3 bg-primary text-on-primary font-label-bold text-label-bold rounded-xl shadow-[0_8px_16px_rgba(192,0,7,0.4)] active:scale-[0.98] transition-transform"
+  >
+    Seleccionar Plan
+  </button>
+</div>

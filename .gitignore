@@ -1,0 +1,12 @@
+# Dependencias y salida de Astro
+node_modules/
+dist/
+.astro/
+
+# Entorno y herramientas
+.env
+.env.*
+!.env.example
+.wrangler/
+.DS_Store
+*.log

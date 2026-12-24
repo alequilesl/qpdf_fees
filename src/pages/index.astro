@@ -1,0 +1,287 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import signingPhone from '../assets/signing_phone.png';
+import { config } from '../config';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title="qPDF | Firma Digital Segura y Profesional">
+  <Header showDownload />
+
+  <main class="max-w-[448px] mx-auto pt-16 min-h-screen flex flex-col">
+    <!-- Hero Section -->
+    <section
+      class="relative px-container-padding pt-12 flex flex-col items-center text-center overflow-hidden"
+    >
+      <div class="absolute inset-0 hero-glow -z-10"></div>
+
+      <div class="mb-8 relative">
+        <div
+          class="w-32 h-32 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(192,0,7,0.3)] border border-white/10"
+        >
+          <img
+            alt="qPDF Logo"
+            class="w-full h-full object-cover"
+            src={withBase('images/qpdf_icon.png')}
+          />
+        </div>
+      </div>
+
+      <h1 class="font-display-xl text-display-xl text-white mb-2">
+        Firma Digital Segura y Profesional
+      </h1>
+      <span
+        id="hero-version-badge"
+        class="inline-block px-3 py-1 bg-primary/20 border border-primary/30 rounded-full text-caption text-primary font-label-bold mb-4"
+        >v{config.appVersion}</span
+      >
+      <p class="text-on-surface-variant mb-8 px-4">
+        Gestiona y firma tus documentos PDF con certificados P12 de forma rápida y sencilla.
+      </p>
+
+      <div class="flex flex-col w-full gap-stack-tight">
+        <a
+          href={config.downloadUrl}
+          id="hero-download-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-4 bg-primary text-on-primary font-label-bold text-label-bold rounded-xl shadow-[0_8px_16px_rgba(192,0,7,0.4)] active:scale-[0.98] transition-transform text-center block"
+        >
+          Descargar App
+        </a>
+        <button
+          id="saber-mas-btn"
+          type="button"
+          class="w-full py-4 bg-transparent border-2 border-primary/20 text-primary font-label-bold text-label-bold rounded-xl hover:bg-primary/5 transition-colors"
+        >
+          Saber más
+        </button>
+      </div>
+    </section>
+
+    <!-- Features Bento Grid -->
+    <section class="px-container-padding py-section-gap">
+      <div class="grid grid-cols-1 gap-element-gap">
+        <div class="glass-card p-element-gap rounded-xl flex items-center gap-4" data-reveal>
+          <div class="bg-primary/10 p-3 rounded-lg flex items-center justify-center">
+            <Icon name="material-symbols:verified-user-outline" class="text-primary" />
+          </div>
+          <div>
+            <h3 class="font-label-bold text-label-bold text-white">Seguridad P12</h3>
+            <p class="text-caption text-on-surface-variant">
+              Protección avanzada con encriptación de grado industrial para tus certificados.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-element-gap rounded-xl flex items-center gap-4" data-reveal>
+          <div class="bg-primary/10 p-3 rounded-lg flex items-center justify-center">
+            <Icon name="material-symbols:draw-outline" class="text-primary" />
+          </div>
+          <div>
+            <h3 class="font-label-bold text-label-bold text-white">Firma Instantánea</h3>
+            <p class="text-caption text-on-surface-variant">
+              Firma cualquier documento PDF en segundos desde la palma de tu mano.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-element-gap rounded-xl flex items-center gap-4" data-reveal>
+          <div class="bg-primary/10 p-3 rounded-lg flex items-center justify-center">
+            <Icon name="material-symbols:description-outline" class="text-primary" />
+          </div>
+          <div>
+            <h3 class="font-label-bold text-label-bold text-white">Gestión de Documentos</h3>
+            <p class="text-caption text-on-surface-variant">
+              Organiza y visualiza tu historial de firmas en un solo lugar seguro.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card p-element-gap rounded-xl flex items-center gap-4" data-reveal>
+          <div class="bg-primary/10 p-3 rounded-lg flex items-center justify-center">
+            <Icon name="material-symbols:security-outline" class="text-primary" />
+          </div>
+          <div>
+            <h3 class="font-label-bold text-label-bold text-white">Verificación de Integridad</h3>
+            <p class="text-caption text-on-surface-variant">
+              Valida la autenticidad y estado de tus documentos firmados para garantizar que no han
+              sido alterados.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: ¿QUÉ ES QPDF? (Saber más) -->
+    <section
+      id="que-es-qpdf"
+      class="px-container-padding py-section-gap scroll-mt-20"
+      data-reveal
+    >
+      <div class="glass-card p-6 rounded-xl border-l-4 border-primary" data-reveal>
+        <div class="flex items-start gap-3 mb-4">
+          <Icon name="material-symbols:info-outline" class="text-primary text-3xl" />
+          <h2 class="text-xl font-bold text-white">¿Qué es qPDF?</h2>
+        </div>
+        <p class="text-on-surface-variant mb-4 leading-relaxed">
+          qPDF es una solución integral para la gestión y firma digital de documentos PDF. Combina
+          las funcionalidades de un visor ligero con una potente herramienta de firma digital
+          embebida, diseñada para priorizar la seguridad, la privacidad y la experiencia de usuario.
+        </p>
+        <p class="text-on-surface-variant mb-6 leading-relaxed">
+          Su principal diferencia radica en un proceso de firma <strong class="text-primary"
+            >100% offline</strong
+          >. Toda la operación criptográfica se ejecuta localmente en su dispositivo, garantizando
+          que en ningún momento su documento sensible o sus certificados digitales sean
+          transmitidos a servidores externos. Esto no solo protege la confidencialidad de la
+          información, sino que también permite operar en entornos restringidos o sin conectividad
+          a Internet.
+        </p>
+
+        <div class="bg-background-dark/50 rounded-lg p-4 mb-4">
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-on-surface-variant">
+              <Icon name="material-symbols:check-circle-outline" class="text-primary text-base mt-0.5" />
+              <span
+                ><strong class="text-white">Visualización Avanzada:</strong> Interfaz nativa y
+                optimizada para la carga y visualización de documentos PDF.</span
+              >
+            </li>
+            <li class="flex items-start gap-3 text-on-surface-variant">
+              <Icon name="material-symbols:check-circle-outline" class="text-primary text-base mt-0.5" />
+              <span
+                ><strong class="text-white">Gestión Simplificada de Certificados:</strong> Carga
+                segura y única de su contenedor PKCS12 (.p12, .pfx). Las credenciales se mantienen
+                en un entorno protegido.</span
+              >
+            </li>
+            <li class="flex items-start gap-3 text-on-surface-variant">
+              <Icon name="material-symbols:check-circle-outline" class="text-primary text-base mt-0.5" />
+              <span
+                ><strong class="text-white">Personalización Total de la Firma:</strong> Configure
+                el aspecto de su sello digital con logo, nombre completo, razón y locación,
+                adaptándolo a su identidad corporativa o personal.</span
+              >
+            </li>
+            <li class="flex items-start gap-3 text-on-surface-variant">
+              <Icon name="material-symbols:check-circle-outline" class="text-primary text-base mt-0.5" />
+              <span
+                ><strong class="text-white">Posicionamiento Intuitivo:</strong> Interface gráfica
+                que le otorga libertad total para colocar la firma en cualquier coordenada del
+                documento mediante un simple sistema de arrastrar y soltar.</span
+              >
+            </li>
+            <li class="flex items-start gap-3 text-on-surface-variant">
+              <Icon name="material-symbols:check-circle-outline" class="text-primary text-base mt-0.5" />
+              <span
+                ><strong class="text-white">Seguridad y Privacidad por Diseño:</strong> Arquitectura
+                offline-first que asegura la soberanía de sus datos. Usted conserva el control
+                absoluto sobre sus documentos y claves privadas en todo momento. Los documentos y
+                certificados nunca abandonan el dispositivo.</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Link a Planes -->
+    <section class="px-container-padding pb-section-gap">
+      <a
+        href={withBase('planes.html')}
+        class="glass-card p-6 rounded-xl flex items-center gap-4 hover:bg-white/10 transition-colors group"
+        data-reveal
+      >
+        <div
+          class="bg-primary/10 p-3 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors"
+        >
+          <Icon name="material-symbols:card-membership-outline" class="text-primary" />
+        </div>
+        <div class="flex-1">
+          <h3 class="font-label-bold text-label-bold text-white">Ver Planes de Suscripción</h3>
+          <p class="text-caption text-on-surface-variant">
+            Descubre las opciones de suscripción disponibles.
+          </p>
+        </div>
+        <Icon name="material-symbols:arrow-forward-outline" class="text-primary" />
+      </a>
+    </section>
+
+    <!-- Visual Context / Preview Section -->
+    <section class="px-container-padding mb-section-gap">
+      <div
+        class="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-white/5 shadow-xl"
+      >
+        <Image
+          src={signingPhone}
+          alt="A sleek smartphone displaying a document signing interface with a bright red signature area"
+          format="webp"
+          quality={80}
+          class="w-full h-full object-cover opacity-60"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"
+        >
+        </div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <div class="glass-card p-4 rounded-lg flex items-center justify-between" data-reveal>
+            <div class="flex items-center gap-2">
+              <Icon name="material-symbols:potted-plant" class="text-primary" />
+              <span class="text-caption text-white font-label-bold">Precisión Geométrica</span>
+            </div>
+            <span class="text-[10px] text-on-surface-variant uppercase tracking-widest"
+              >Enterprise Ready</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Footer showVersion />
+  </main>
+
+  <script>
+    import { addPressFeedback } from '../scripts/press';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll suave al hacer clic en "Saber más"
+    const saberMasBtn = document.getElementById('saber-mas-btn');
+    const queEsSeccion = document.getElementById('que-es-qpdf');
+    saberMasBtn?.addEventListener('click', (event) => {
+      event.preventDefault();
+      queEsSeccion?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+
+    // Micro-interacciones de botones
+    addPressFeedback(document.querySelectorAll('button'));
+
+    // Scroll reveal para tarjetas
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (revealItems.length && 'IntersectionObserver' in window && !reduceMotion) {
+      revealItems.forEach((item) => item.classList.add('reveal-init'));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    }
+  </script>
+</BaseLayout>

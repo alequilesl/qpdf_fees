@@ -1,0 +1,40 @@
+---
+import { getIconData, iconToHTML, iconToSVG } from '@iconify/utils';
+import materialSymbols from '@iconify-json/material-symbols/icons.json';
+import simpleIcons from '@iconify-json/simple-icons/icons.json';
+
+interface Props {
+  /** Nombre con prefijo, p. ej. "material-symbols:verified-user" o "simple-icons:github" */
+  name: string;
+  class?: string;
+  /** Si se omite, el icono es decorativo (aria-hidden). */
+  label?: string;
+}
+
+const { name, class: className = '', label } = Astro.props;
+
+const [prefix, iconName] = name.split(':');
+const collection =
+  prefix === 'simple-icons'
+    ? simpleIcons
+    : prefix === 'material-symbols'
+      ? materialSymbols
+      : null;
+
+const data = collection && iconName ? getIconData(collection, iconName) : null;
+if (!data) {
+  throw new Error(`Icono no encontrado: "${name}"`);
+}
+
+// height: 1em hace que el SVG respete las utilidades de tamaño de texto
+// (text-3xl, text-6xl, etc.) igual que hacía la fuente de iconos.
+const { attributes, body } = iconToSVG(data, { height: '1em' });
+const svg = iconToHTML(body, {
+  ...attributes,
+  fill: 'currentColor',
+  class: ['inline-block shrink-0', className].filter(Boolean).join(' '),
+  ...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' }),
+});
+---
+
+<Fragment set:html={svg} />
